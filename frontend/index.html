@@ -3,724 +3,843 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>译途星球 · 小星</title>
-<!-- Google Fonts: elegant serif for English, rounded for Chinese branding -->
+<title>译途星球 · 点击星星，点亮译途</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════════════════════════════════════════════════
-     译途星球 · 品牌设计系统 v2.0
-     配色: 深夜蓝 → 星光金 → 温柔白 → 暖橙 → 星云粉
-     字体: Noto Serif SC (中文正文) + Playfair Display (英文/标题)
-     调性: 深夜治愈 · 宇宙温暖 · 微小而确定的光
+     译途星球 · 品牌设计系统 v3.0
+     Slogan: 点击星星，点亮译途。
+     调性: 粉蓝梦幻 · 治愈诗意 · Ins风 · 星星交互
      ★ 安全铁律: 这里没有任何 key —— 只调后端
      ═══════════════════════════════════════════════════════════ */
   :root {
-    /* ── 品牌主色调 ── */
-    --deep-space: #0f0e1a;
-    --night-blue: #1a1a2e;
-    --purple-gray: #2d2b55;
-    --starlight-gold: #f5c842;
-    --starlight-gold-dim: #d4a832;
-    --warm-white: #faf8f5;
-    --warm-orange: #ff9a56;
-    --nebula-pink: #f0c5d8;
-
-    /* ── 语义色 ── */
-    --bg: #0f0e1a;
-    --bg-card: rgba(255,255,255,0.06);
-    --bg-card-hover: rgba(255,255,255,0.10);
-    --bg-input: rgba(255,255,255,0.08);
-    --bg-glass: rgba(26,26,46,0.7);
-
-    --ink: #faf8f5;
-    --ink-dim: #b0acc0;
-    --ink-muted: #78748c;
-
-    --gold: #f5c842;
-    --gold-glow: rgba(245,200,66,0.15);
-    --gold-glow-strong: rgba(245,200,66,0.3);
-    --accent-warm: #ff9a56;
-    --crisis: #e74c3c;
-    --crisis-hover: #c0392b;
-
-    --line: rgba(255,255,255,0.10);
-    --line-gold: rgba(245,200,66,0.25);
-    --line-active: rgba(245,200,66,0.5);
-
-    --me: #2d2b55;
-    --me-text: #e8e4f0;
-    --bot-bg: rgba(255,255,255,0.06);
-
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
-    --shadow-md: 0 4px 20px rgba(0,0,0,0.35);
-    --shadow-gold: 0 0 24px rgba(245,200,66,0.15);
-    --shadow-gold-strong: 0 0 40px rgba(245,200,66,0.25);
-
-    /* ── 字体 ── */
+    --deep-purple: #1a1a3e;
+    --purple: #3d2b5a;
+    --mid-purple: #5c3d7a;
+    --pink: #ffb5c2;
+    --pink-light: #ffe0e8;
+    --pink-glow: rgba(255,181,194,0.4);
+    --star-gold: #FFEAA7;
+    --star-white: #FFFFFF;
+    --star-pink: #FFB5C2;
+    --star-purple: #DCD3FF;
+    --text-dark: #2D2B55;
+    --text-body: #3d3858;
+    --btn-pink: #FFB5C2;
+    --btn-blue: #A8D8EA;
+    --glass-bg: rgba(255,255,255,0.12);
+    --glass-border: rgba(255,255,255,0.18);
     --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+    --font-brand: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
     --font-heading: "Noto Serif SC", "STSong", "SimSun", serif;
     --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: var(--font-body);
-    background: linear-gradient(180deg, var(--deep-space) 0%, var(--night-blue) 40%, var(--purple-gray) 100%);
-    color: var(--ink);
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    /* ── 星空背景: 散落星星 + 光晕 ── */
+    background: linear-gradient(170deg, #1a1a3e 0%, #2a1f4a 15%, #3d2b5a 35%, #5c3d7a 55%, #8b5e8a 70%, #c97d9e 85%, #ffb5c2 100%);
+    min-height: 100dvh;
+    overflow-x: hidden;
     position: relative;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
 
-  /* ── 星空光晕层 ── */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      /* 大光晕: 模拟星球暖光 */
-      radial-gradient(ellipse 300px 200px at 50% 35%, rgba(245,200,66,0.06) 0%, transparent 100%),
-      radial-gradient(ellipse 200px 250px at 85% 70%, rgba(240,197,216,0.05) 0%, transparent 100%),
-      radial-gradient(ellipse 250px 150px at 15% 20%, rgba(255,154,86,0.04) 0%, transparent 100%),
-      /* 散落星星 */
-      radial-gradient(1px 1px at 8% 15%, rgba(255,255,255,0.6), transparent),
-      radial-gradient(1.5px 1.5px at 22% 30%, rgba(255,255,255,0.5), transparent),
-      radial-gradient(1px 1px at 35% 8%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(2px 2px at 48% 18%, rgba(245,200,66,0.6), transparent),
-      radial-gradient(1px 1px at 55% 42%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(1px 1px at 68% 25%, rgba(255,255,255,0.5), transparent),
-      radial-gradient(1.5px 1.5px at 80% 55%, rgba(255,255,255,0.35), transparent),
-      radial-gradient(1px 1px at 92% 12%, rgba(255,255,255,0.55), transparent),
-      radial-gradient(1px 1px at 12% 65%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(1.5px 1.5px at 28% 80%, rgba(255,255,255,0.45), transparent),
-      radial-gradient(1px 1px at 42% 72%, rgba(240,197,216,0.5), transparent),
-      radial-gradient(1px 1px at 62% 85%, rgba(255,255,255,0.35), transparent),
-      radial-gradient(2px 2px at 78% 38%, rgba(245,200,66,0.45), transparent),
-      radial-gradient(1px 1px at 88% 75%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(1px 1px at 18% 45%, rgba(255,255,255,0.3), transparent),
-      radial-gradient(1.5px 1.5px at 52% 60%, rgba(255,255,255,0.35), transparent),
-      radial-gradient(1px 1px at 72% 92%, rgba(255,255,255,0.3), transparent);
-  }
-
-  /* ── 内容层 ── */
-  header, #entry-panel, #gad7-panel, #tag-panel, #chat-area, #input-area {
+  /* ── 页面容器 ── */
+  #landing-page {
     position: relative;
     z-index: 1;
-  }
-
-  /* ── 顶部栏 ── */
-  header {
-    padding: 14px 18px;
-    background: rgba(15,14,26,0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-sm);
-  }
-  header .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  header .logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fce38a, var(--gold) 60%, var(--starlight-gold-dim) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-gold-strong);
-    position: relative;
-  }
-  /* 星球光晕环 */
-  header .logo::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(245,200,66,0.3);
-    animation: orbitPulse 3s ease-in-out infinite;
-  }
-  @keyframes orbitPulse {
-    0%, 100% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.08); opacity: 0.8; }
-  }
-  header h1 {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--warm-white);
-    font-style: italic;
-  }
-  header .sub {
-    font-size: 11px;
-    color: var(--ink-dim);
-    margin-top: 2px;
-    font-family: var(--font-body);
-    font-weight: 300;
-    letter-spacing: 0.5px;
-  }
-
-  #crisis-btn {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--warm-white);
-    background: rgba(231,76,60,0.25);
-    border: 1px solid rgba(231,76,60,0.4);
-    border-radius: 20px;
-    padding: 8px 16px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.3s ease;
-    font-family: var(--font-body);
-    letter-spacing: 0.5px;
-    backdrop-filter: blur(10px);
-  }
-  #crisis-btn:hover {
-    background: var(--crisis);
-    border-color: var(--crisis);
-    box-shadow: 0 0 20px rgba(231,76,60,0.3);
-    transform: scale(1.03);
-  }
-
-  /* ── 入口选择面板 ── */
-  #entry-panel {
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 40px 24px;
-    flex: 1;
-    text-align: center;
+    padding: 20px 24px;
   }
 
-  /* ── 星球徽标 ── */
-  #entry-panel .planet-icon {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, #fce38a, var(--gold) 55%, #b8942e 100%);
-    box-shadow: var(--shadow-gold-strong), 0 0 80px rgba(245,200,66,0.12);
-    margin-bottom: 12px;
+  /* ── 顶部品牌 ── */
+  .brand-top {
+    text-align: center;
+    padding-top: 10px;
+    margin-bottom: 8px;
+  }
+  .brand-top .slogan {
+    font-family: var(--font-brand);
+    font-size: 28px;
+    color: var(--star-gold);
+    text-shadow: 0 0 30px rgba(255,234,167,0.5), 0 2px 4px rgba(0,0,0,0.3);
+    letter-spacing: 3px;
+    animation: sloganGlow 3s ease-in-out infinite;
+  }
+  @keyframes sloganGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255,234,167,0.4), 0 2px 4px rgba(0,0,0,0.3); }
+    50% { text-shadow: 0 0 40px rgba(255,234,167,0.8), 0 0 60px rgba(255,181,194,0.5), 0 2px 4px rgba(0,0,0,0.3); }
+  }
+  .brand-top .sub-slogan {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 6px;
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  /* ── 星球主视觉区 ── */
+  .planet-stage {
     position: relative;
-    animation: planetFloat 6s ease-in-out infinite;
+    width: 260px;
+    height: 260px;
+    margin: 20px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  #entry-panel .planet-icon::after {
-    content: "";
+  .planet-glow {
     position: absolute;
-    inset: -6px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(245,200,66,0.2);
-    animation: orbitSpin 10s linear infinite;
+    background: radial-gradient(circle, rgba(255,181,194,0.5) 0%, rgba(181,216,235,0.3) 40%, transparent 70%);
+    animation: planetPulse 3s ease-in-out infinite;
   }
-  @keyframes planetFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+  @keyframes planetPulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.12); opacity: 1; }
   }
-  @keyframes orbitSpin {
+  .planet-outer-ring {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255,255,255,0.2);
+    animation: ringSpin 20s linear infinite;
+  }
+  @keyframes ringSpin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
-
-  #entry-panel h2 {
-    font-family: var(--font-heading);
-    font-size: 21px;
-    font-weight: 400;
-    color: var(--warm-white);
-    margin-bottom: 4px;
-    letter-spacing: 1px;
-  }
-  #entry-panel .subtitle {
-    font-size: 14px;
-    color: var(--ink-dim);
-    margin-bottom: 24px;
-    line-height: 1.7;
-    max-width: 340px;
-    font-weight: 300;
-  }
-  #entry-panel button.entry {
-    width: 100%;
-    max-width: 320px;
-    padding: 18px 22px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: var(--bg-card);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: var(--ink);
-    font-size: 15px;
+  .planet-core {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #FFD3E0 0%, #e8a7c8 30%, #B5D8EB 60%, #7eb8d4 100%);
+    box-shadow: 0 0 60px rgba(255,181,194,0.5), 0 0 100px rgba(181,216,235,0.3), 0 10px 30px rgba(0,0,0,0.2);
+    animation: planetFloat 6s ease-in-out infinite;
     cursor: pointer;
-    text-align: left;
-    transition: all 0.35s ease;
+    transition: transform 0.3s ease;
     display: flex;
     align-items: center;
+    justify-content: center;
+    font-size: 60px;
+  }
+  .planet-core:hover { transform: scale(1.08); }
+  .planet-core:active { transform: scale(0.95); }
+  @keyframes planetFloat {
+    0%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-12px); }
+    60% { transform: translateY(-4px); }
+  }
+  .planet-tip {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+    font-weight: 300;
+    letter-spacing: 1px;
+    animation: tipFade 2s ease-in-out infinite;
+  }
+  @keyframes tipFade {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+
+  /* ── 星星系统 ── */
+  .star {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  .star:active { transform: scale(1.8); }
+  .star .star-svg { pointer-events: none; }
+
+  /* 大星星 3-4 颗 */
+  .star-lg {
+    width: 72px; height: 72px;
+    animation: starFloatLg 5s ease-in-out infinite;
+  }
+  @keyframes starFloatLg {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-16px) rotate(3deg); }
+    75% { transform: translateY(-6px) rotate(-3deg); }
+  }
+
+  /* 中星星 5-8 颗 */
+  .star-md {
+    width: 44px; height: 44px;
+    animation: starFloatMd 4s ease-in-out infinite;
+  }
+  @keyframes starFloatMd {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  /* 小星星 10-15 颗 */
+  .star-sm {
+    width: 24px; height: 24px;
+    animation: starTwinkle 2.5s ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  /* 星星呼吸发光 */
+  .star-lg::after, .star-md::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+    opacity: 0.3;
+    animation: starBreath 2.5s ease-in-out infinite;
+  }
+  @keyframes starBreath {
+    0%, 100% { opacity: 0.2; transform: scale(0.9); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  /* ── 鼓励语弹出 ── */
+  .toast {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(45,43,85,0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--star-gold);
+    padding: 16px 28px;
+    border-radius: 20px;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-align: center;
+    z-index: 100;
+    pointer-events: none;
+    animation: toastPop 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 30px rgba(255,181,194,0.2);
+  }
+  @keyframes toastPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    25% { transform: translate(-50%, -50%) scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -80%) scale(0.95); }
+  }
+
+  /* ── 入口按钮区 ── */
+  .entry-section {
+    display: flex;
     gap: 14px;
-    font-family: var(--font-body);
+    width: 100%;
+    max-width: 380px;
+    margin-top: 10px;
+  }
+  .entry-btn {
+    flex: 1;
+    padding: 20px 14px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
     position: relative;
     overflow: hidden;
   }
-  #entry-panel button.entry::before {
+  .entry-btn::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(245,200,66,0.08), transparent 70%);
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 120%; height: 80px;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.1), transparent);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.35s;
   }
-  #entry-panel button.entry:hover {
-    border-color: var(--line-gold);
-    background: var(--bg-card-hover);
-    box-shadow: var(--shadow-gold);
-    transform: translateY(-1px);
+  .entry-btn:hover::before { opacity: 1; }
+  .entry-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 30px rgba(255,181,194,0.15);
   }
-  #entry-panel button.entry:hover::before { opacity: 1; }
-  #entry-panel button.entry .emoji { font-size: 30px; flex-shrink: 0; }
-  #entry-panel button.entry .label {
+  .entry-btn:active { transform: scale(0.95); }
+  .entry-btn .btn-emoji { font-size: 32px; }
+  .entry-btn .btn-title {
     font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: 15px;
-    letter-spacing: 0.5px;
-  }
-  #entry-panel button.entry .desc {
-    font-size: 12px;
-    color: var(--ink-dim);
-    margin-top: 4px;
-    font-weight: 300;
-  }
-
-  /* ── GAD-7 面板 ── */
-  #gad7-panel {
-    display: none;
-    flex-direction: column;
-    gap: 20px;
-    padding: 24px 18px;
-    flex: 1;
-    overflow-y: auto;
-  }
-  #gad7-panel h3 {
-    font-family: var(--font-heading);
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--warm-white);
-    text-align: center;
-    letter-spacing: 1px;
-  }
-  #gad7-panel .gad7-intro {
-    font-size: 13px;
-    color: var(--ink-dim);
-    text-align: center;
-    line-height: 1.7;
-    font-weight: 300;
-  }
-  .gad7-q {
-    background: var(--bg-card);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    transition: border-color 0.3s ease;
-  }
-  .gad7-q:hover { border-color: var(--line-gold); }
-  .gad7-q .q-text {
-    font-family: var(--font-body);
-    font-size: 14px;
-    margin-bottom: 10px;
-    line-height: 1.6;
-    font-weight: 400;
-    color: var(--ink);
-  }
-  .gad7-q .options {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .gad7-q .opt {
-    flex: 1;
-    min-width: 70px;
-    padding: 8px 4px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink-dim);
-    font-size: 12px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.25s ease;
-    font-family: var(--font-body);
-    font-weight: 300;
-  }
-  .gad7-q .opt:hover { border-color: var(--line-gold); color: var(--ink); background: rgba(245,200,66,0.06); }
-  .gad7-q .opt.selected {
-    background: rgba(245,200,66,0.15);
-    color: var(--gold);
-    border-color: var(--line-active);
-    font-weight: 500;
-    box-shadow: 0 0 12px rgba(245,200,66,0.1);
-  }
-  #gad7-submit {
-    padding: 14px;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(135deg, var(--gold), #d4a832);
-    color: var(--deep-space);
     font-size: 15px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-family: var(--font-heading);
-    letter-spacing: 1px;
-    box-shadow: var(--shadow-gold);
-  }
-  #gad7-submit:hover { box-shadow: var(--shadow-gold-strong); transform: translateY(-1px); }
-  #gad7-submit:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
-  #gad7-skip {
-    padding: 10px;
-    background: transparent;
-    border: none;
-    color: var(--ink-dim);
-    font-size: 13px;
-    cursor: pointer;
-    text-align: center;
-    font-family: var(--font-body);
-    font-weight: 300;
-    transition: color 0.3s;
-  }
-  #gad7-skip:hover { color: var(--ink); }
-
-  /* ── 标签选择面板 ── */
-  #tag-panel {
-    display: none;
-    flex-direction: column;
-    gap: 16px;
-    padding: 20px 18px;
-    flex: 1;
-    overflow-y: auto;
-  }
-  #tag-panel h3 {
-    font-family: var(--font-heading);
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--warm-white);
-    text-align: center;
+    color: #fff;
     letter-spacing: 1px;
   }
-  #tag-panel .tag-intro {
-    font-size: 13px;
-    color: var(--ink-dim);
-    text-align: center;
-    line-height: 1.7;
+  .entry-btn .btn-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
     font-weight: 300;
   }
-  .tag-group {
-    background: var(--bg-card);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    transition: border-color 0.3s ease;
-  }
-  .tag-group:hover { border-color: var(--line-gold); }
-  .tag-group .group-name {
-    font-family: var(--font-heading);
-    font-size: 13px;
-    color: var(--gold);
-    margin-bottom: 10px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-  }
-  .tag-group .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tag-chip {
-    padding: 8px 16px;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink-dim);
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    user-select: none;
-    font-family: var(--font-body);
-    font-weight: 300;
-  }
-  .tag-chip:hover { border-color: var(--line-gold); color: var(--ink); background: rgba(245,200,66,0.06); }
-  .tag-chip.selected {
-    background: rgba(245,200,66,0.12);
-    border-color: var(--line-active);
-    color: var(--gold);
-    font-weight: 500;
-    box-shadow: 0 0 12px rgba(245,200,66,0.08);
-  }
-  #tag-submit {
-    padding: 14px;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(135deg, var(--gold), #d4a832);
-    color: var(--deep-space);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: sticky;
-    bottom: 0;
-    font-family: var(--font-heading);
-    letter-spacing: 1px;
-    box-shadow: var(--shadow-gold);
-  }
-  #tag-submit:hover { box-shadow: var(--shadow-gold-strong); transform: translateY(-1px); }
-  #tag-submit:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 
-  /* ── 聊天区 ── */
-  #chat-area {
-    display: none;
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 16px;
-    flex-direction: column;
-    gap: 12px;
-  }
-  #chat-area.active { display: flex; }
-
-  .msg {
-    max-width: 85%;
-    padding: 12px 18px;
-    border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    word-break: break-word;
-    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: var(--font-body);
-    font-weight: 300;
-  }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .bot {
-    background: var(--bot-bg);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--line);
-    align-self: flex-start;
-    border-bottom-left-radius: 6px;
-    color: var(--ink);
-  }
-  .me {
-    background: rgba(45,43,85,0.7);
-    backdrop-filter: blur(8px);
-    color: var(--me-text);
-    align-self: flex-end;
-    border-bottom-right-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .sys {
-    align-self: center;
+  /* ── 社交证明 ── */
+  .social-proof {
+    margin-top: 14px;
     font-size: 12px;
-    color: var(--ink-dim);
-    text-align: center;
-    padding: 8px 16px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 12px;
-    max-width: 90%;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
     font-weight: 300;
-    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  .crisis-alert {
-    align-self: center;
-    font-size: 13px;
-    color: var(--warm-white);
-    background: rgba(231,76,60,0.2);
-    border: 1px solid rgba(231,76,60,0.35);
+
+  /* ── 音效开关 ── */
+  .sound-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--glass-bg);
     backdrop-filter: blur(10px);
-    padding: 16px 20px;
-    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .sound-toggle:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── 关于小星 ── */
+  .about-xiaoxing {
+    margin-top: 16px;
     text-align: center;
-    max-width: 90%;
-    font-weight: 400;
+    padding: 0 10px;
+  }
+  .about-xiaoxing p {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
     line-height: 1.8;
+    font-weight: 300;
+    letter-spacing: 1px;
   }
 
-  /* ── 底部输入栏 ── */
-  #input-area {
+  /* ================================================================
+     ── 应用区（情绪自检 / 标签 / 聊天）切换后隐藏首页 ──
+     ================================================================ */
+  #app-area {
     display: none;
-    padding: 12px 16px;
-    border-top: 1px solid var(--line);
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: linear-gradient(180deg, #1a1a3e 0%, #2d2b55 50%, #3d2b5a 100%);
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #app-area.active { display: flex; }
+
+  /* ── 应用内 header ── */
+  .app-header {
+    padding: 12px 18px;
     background: rgba(15,14,26,0.85);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     flex-shrink: 0;
   }
-  #input-area.active { display: flex; }
-
-  #msg-input {
-    flex: 1;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 11px 16px;
-    font-size: 14px;
-    font-family: var(--font-body);
-    font-weight: 300;
-    background: var(--bg-input);
-    color: var(--ink);
-    resize: none;
-    outline: none;
-    transition: all 0.3s ease;
-    max-height: 100px;
+  .app-header .brand-mini { display: flex; align-items: center; gap: 8px; }
+  .app-header .logo-mini {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFD3E0, #B5D8EB 100%);
+    box-shadow: 0 0 14px rgba(255,181,194,0.4);
   }
-  #msg-input:focus { border-color: var(--line-active); box-shadow: 0 0 16px rgba(245,200,66,0.08); }
-  #msg-input::placeholder { color: var(--ink-muted); }
-
-  #send-btn {
-    border: none;
-    background: linear-gradient(135deg, var(--gold), #d4a832);
-    color: var(--deep-space);
-    border-radius: 14px;
-    padding: 11px 20px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    font-family: var(--font-heading);
+  .app-header h2 {
+    font-family: var(--font-brand);
+    font-size: 15px;
+    color: var(--star-gold);
     letter-spacing: 1px;
-    box-shadow: 0 2px 12px rgba(245,200,66,0.12);
   }
-  #send-btn:hover { box-shadow: var(--shadow-gold-strong); transform: translateY(-1px); }
-  #send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+  .app-header .back-btn {
+    font-size: 22px; background: none; border: none; color: rgba(255,255,255,0.6);
+    cursor: pointer; padding: 4px 8px;
+  }
+  .app-header .crisis-btn {
+    font-size: 11px; font-weight: 500; color: #fff;
+    background: rgba(231,76,60,0.2); border: 1px solid rgba(231,76,60,0.35);
+    border-radius: 16px; padding: 6px 12px; cursor: pointer;
+    white-space: nowrap; backdrop-filter: blur(10px); letter-spacing: 0.5px;
+  }
 
-  /* ── Loading dots ── */
-  .loading-dots {
-    display: inline-flex;
-    gap: 4px;
-    padding: 4px 0;
+  /* ── 应用面板通用 ── */
+  .app-panel {
+    flex: 1; overflow-y: auto; padding: 20px 18px;
+    display: flex; flex-direction: column;
   }
+  .app-panel h3 {
+    font-family: var(--font-heading); font-size: 17px; font-weight: 400;
+    color: #fff; text-align: center; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .app-panel .intro {
+    font-size: 13px; color: rgba(255,255,255,0.5); text-align: center;
+    line-height: 1.7; font-weight: 300; margin-bottom: 16px;
+  }
+
+  /* ── 卡片 ── */
+  .card {
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(10px);
+    border-radius: 16px; padding: 16px; border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 12px;
+  }
+
+  /* ── GAD-7 ── */
+  .gad7-q {
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(10px);
+    border-radius: 14px; padding: 14px; border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 12px;
+  }
+  .gad7-q .q-text { font-size: 14px; margin-bottom: 8px; line-height: 1.6; color: #e8e8e8; }
+  .gad7-q .options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .gad7-q .opt {
+    flex: 1; min-width: 64px; padding: 8px 2px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12); background: transparent;
+    color: rgba(255,255,255,0.5); font-size: 11px; cursor: pointer;
+    text-align: center; transition: all 0.25s; font-family: var(--font-body);
+    font-weight: 300;
+  }
+  .gad7-q .opt:hover { border-color: rgba(255,181,194,0.5); color: #fff; }
+  .gad7-q .opt.selected {
+    background: rgba(255,181,194,0.2); color: var(--pink); border-color: var(--pink);
+    font-weight: 500; box-shadow: 0 0 10px rgba(255,181,194,0.15);
+  }
+  .btn-primary {
+    padding: 14px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #FFB5C2, #A8D8EA);
+    color: #1a1a3e; font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: var(--font-heading); letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(255,181,194,0.25);
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(255,181,194,0.4); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+  .btn-text {
+    padding: 10px; background: none; border: none; color: rgba(255,255,255,0.45);
+    font-size: 13px; cursor: pointer; text-align: center; font-weight: 300;
+  }
+  .btn-text:hover { color: rgba(255,255,255,0.8); }
+
+  /* ── 标签 ── */
+  .tag-group { margin-bottom: 16px; }
+  .tag-group .group-name {
+    font-family: var(--font-heading); font-size: 13px; color: var(--star-gold);
+    margin-bottom: 8px; font-weight: 500; letter-spacing: 1px;
+  }
+  .tag-group .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-chip {
+    padding: 8px 16px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12); background: transparent;
+    color: rgba(255,255,255,0.55); font-size: 13px; cursor: pointer;
+    transition: all 0.25s; font-weight: 300;
+  }
+  .tag-chip:hover { border-color: rgba(255,181,194,0.5); color: #fff; background: rgba(255,255,255,0.04); }
+  .tag-chip.selected {
+    background: rgba(255,181,194,0.18); border-color: var(--pink);
+    color: var(--pink); font-weight: 500;
+    box-shadow: 0 0 12px rgba(255,181,194,0.12);
+  }
+
+  /* ── 聊天 ── */
+  #chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg {
+    max-width: 85%; padding: 12px 16px; border-radius: 18px;
+    font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+    animation: msgIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    font-weight: 300;
+  }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .msg-bot {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+    align-self: flex-start; border-bottom-left-radius: 6px;
+  }
+  .msg-me {
+    background: rgba(255,181,194,0.2); border: 1px solid rgba(255,181,194,0.25);
+    color: #fff; align-self: flex-end; border-bottom-right-radius: 6px;
+  }
+  .msg-sys {
+    align-self: center; font-size: 12px; color: rgba(255,255,255,0.4);
+    text-align: center; padding: 6px 14px;
+    background: rgba(255,255,255,0.04); border-radius: 10px; max-width: 90%;
+  }
+  .msg-crisis {
+    align-self: center; font-size: 13px; color: #fff;
+    background: rgba(231,76,60,0.25); border: 1px solid rgba(231,76,60,0.35);
+    backdrop-filter: blur(10px); padding: 16px 20px; border-radius: 16px;
+    text-align: center; max-width: 90%; line-height: 1.8;
+  }
+  .chat-input-row {
+    display: flex; gap: 8px; padding: 12px 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(15,14,26,0.85); backdrop-filter: blur(20px);
+    flex-shrink: 0;
+  }
+  .chat-input-row input {
+    flex: 1; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+    padding: 11px 16px; font-size: 14px; font-family: var(--font-body); font-weight: 300;
+    background: rgba(255,255,255,0.06); color: #fff; outline: none;
+    transition: border-color 0.3s;
+  }
+  .chat-input-row input:focus { border-color: rgba(255,181,194,0.5); }
+  .chat-input-row input::placeholder { color: rgba(255,255,255,0.3); }
+  .chat-send-btn {
+    border: none; background: linear-gradient(135deg, #FFB5C2, #A8D8EA);
+    color: #1a1a3e; border-radius: 14px; padding: 11px 20px;
+    font-weight: 600; font-size: 14px; cursor: pointer;
+    font-family: var(--font-heading); letter-spacing: 1px;
+    box-shadow: 0 2px 12px rgba(255,181,194,0.2); transition: all 0.3s;
+  }
+  .chat-send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .loading-dots { display: inline-flex; gap: 4px; padding: 4px 0; }
   .loading-dots span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    animation: bounce 1.2s infinite;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--pink);
+    animation: dotBounce 1.2s infinite;
   }
   .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
   .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes bounce {
+  @keyframes dotBounce {
     0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
     30% { transform: translateY(-6px); opacity: 1; }
   }
 
-  /* ── 响应式 ── */
-  @media (max-width: 480px) {
-    header { padding: 10px 14px; }
-    header h1 { font-size: 15px; }
-    #crisis-btn { font-size: 11px; padding: 7px 12px; }
-    .msg { max-width: 90%; font-size: 13px; padding: 10px 14px; }
-    .gad7-q .opt { font-size: 11px; min-width: 60px; }
-    #entry-panel h2 { font-size: 19px; }
-    #entry-panel .planet-icon { width: 60px; height: 60px; }
+  @media (max-width: 400px) {
+    .brand-top .slogan { font-size: 24px; }
+    .planet-stage { width: 220px; height: 220px; }
+    .planet-core { width: 120px; height: 120px; font-size: 48px; }
+    .entry-section { flex-direction: column; }
+    .entry-btn { flex-direction: row; gap: 10px; padding: 16px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ── 顶部 ── -->
-<header>
-  <div class="brand">
-    <div class="logo">🪐</div>
-    <div>
-      <h1>译途星球</h1>
-      <div class="sub">我是小星，你的 AI 师姐 · 非真人，不能替代专业帮助</div>
-    </div>
-  </div>
-  <button id="crisis-btn" onclick="triggerCrisis()">我需要帮助</button>
-</header>
+<!-- ═══════════════════════════════════════════════════════
+     🪐 首页 · 点击星星，点亮译途
+     ═══════════════════════════════════════════════════════ -->
+<div id="landing-page">
 
-<!-- ── 入口选择 ── -->
-<div id="entry-panel">
-  <div class="planet-icon"></div>
-  <h2>睡不着吗？我在这儿呢</h2>
-  <p class="subtitle">今晚想怎么被陪伴？不强迫、不测评——你来选，我陪着。</p>
-  <button class="entry" onclick="choosePath('emotion')">
-    <span class="emoji">💛</span>
-    <div>
-      <div class="label">陪我聊聊现在的心情</div>
-      <div class="desc">先接住情绪，再慢慢看方向</div>
-    </div>
-  </button>
-  <button class="entry" onclick="choosePath('career')">
-    <span class="emoji">✨</span>
-    <div>
-      <div class="label">直接帮我看看我能做什么</div>
-      <div class="desc">选标签 → 看匹配 → 拿三步任务</div>
-    </div>
-  </button>
+  <!-- 音效开关 -->
+  <button class="sound-toggle" id="soundToggle" title="音效">🔇</button>
+
+  <!-- 品牌标语 -->
+  <div class="brand-top">
+    <div class="slogan">点击星星，点亮译途。</div>
+    <div class="sub-slogan">相信你也是夜空中很亮的那颗星。</div>
+  </div>
+
+  <!-- 星球主视觉 -->
+  <div class="planet-stage" id="planetStage">
+    <div class="planet-glow"></div>
+    <div class="planet-outer-ring"></div>
+    <div class="planet-core" id="planetCore" title="点击星球">🌍</div>
+    <div class="planet-tip">✨ 点击星球，点亮你的译途</div>
+  </div>
+
+  <!-- 入口按钮 -->
+  <div class="entry-section">
+    <button class="entry-btn" id="btnEmotion">
+      <div class="btn-emoji">🌙</div>
+      <div class="btn-title">先点亮心情</div>
+      <div class="btn-sub">情绪自检 · 2分钟</div>
+    </button>
+    <button class="entry-btn" id="btnCareer">
+      <div class="btn-emoji">✨</div>
+      <div class="btn-title">直接点亮译途</div>
+      <div class="btn-sub">职业匹配 · 5分钟</div>
+    </button>
+  </div>
+
+  <!-- 社交证明 -->
+  <div class="social-proof">
+    <span>💫</span> 已有 <strong style="color:#fff;margin:0 2px;">3,284</strong> 位小星轨，点亮了译途
+  </div>
+
+  <!-- 关于小星 -->
+  <div class="about-xiaoxing">
+    <p>我是小星。<br>我知道你在想什么——<br>"除了当老师和考公，我还能干嘛？"<br>我懂。因为我也走过这条路。</p>
+  </div>
 </div>
 
-<!-- ── GAD-7 面板 ── -->
-<div id="gad7-panel"></div>
+<!-- ═══════════════════════════════════════════════════════
+     📱 应用区（情绪自检 / 职业匹配 / AI 对话）
+     ═══════════════════════════════════════════════════════ -->
+<div id="app-area">
+  <div class="app-header">
+    <button class="back-btn" id="backBtn">← 回到星球</button>
+    <div class="brand-mini">
+      <div class="logo-mini"></div>
+      <h2>译途星球</h2>
+    </div>
+    <button class="crisis-btn" id="crisisBtn">我需要帮助</button>
+  </div>
 
-<!-- ── 标签选择面板 ── -->
-<div id="tag-panel"></div>
+  <!-- GAD-7 面板 -->
+  <div class="app-panel" id="gad7Panel" style="display:none"></div>
 
-<!-- ── 聊天区 ── -->
-<div id="chat-area"></div>
+  <!-- 标签面板 -->
+  <div class="app-panel" id="tagPanel" style="display:none"></div>
 
-<!-- ── 输入栏 ── -->
-<div id="input-area">
-  <textarea id="msg-input" rows="1" placeholder="跟小星说说…" autocomplete="off"></textarea>
-  <button id="send-btn" onclick="sendMsg()">发送</button>
+  <!-- 聊天面板 -->
+  <div id="chatPanel" style="display:none; flex:1; flex-direction:column; overflow:hidden;">
+    <div id="chatLog"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="跟小星说说…" autocomplete="off">
+      <button class="chat-send-btn" id="chatSendBtn">发送</button>
+    </div>
+  </div>
 </div>
 
 <script>
 // ═══════════════════════════════════════
-// 译途星球 · 前端
+// 译途星球 · 前端 v3.0
 // ★ 安全铁律: 这里没有任何 key —— 只调后端
 // ═══════════════════════════════════════
 
-// ── 后端地址 ──
+// ── 后端 ──
 const BACKEND = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-  ? "http://localhost:8000"
-  : "https://your-app.up.railway.app";  // ← 上线后改成你的 Railway 域名
-
-// ── DOM 引用 ──
-const entryPanel = document.getElementById("entry-panel");
-const gad7Panel = document.getElementById("gad7-panel");
-const tagPanel = document.getElementById("tag-panel");
-const chatArea = document.getElementById("chat-area");
-const inputArea = document.getElementById("input-area");
-const msgInput = document.getElementById("msg-input");
-const sendBtn = document.getElementById("send-btn");
-const crisisBtn = document.getElementById("crisis-btn");
-
-const history = [];  // 对话历史 [{role, content}]
-let selectedPath = null;
+  ? "http://localhost:8000" : "https://your-app.up.railway.app";
+const history = [];
 let selectedTags = [];
 let gad7Answers = new Array(7).fill(null);
+let soundOn = false;
 
-// ── GAD-7 数据 ──
+// ── Web Audio API 音效引擎 ──
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(freq, type, duration, vol = 0.12, rampDown = true) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    if (rampDown) gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+
+// 深沉风铃 — 大星星
+function sfxStarDeep() {
+  if (!soundOn) return;
+  playTone(880, 'sine', 1.5, 0.08);
+  setTimeout(() => playTone(1108, 'sine', 1.2, 0.06), 120);
+  setTimeout(() => playTone(1320, 'sine', 1.0, 0.05), 240);
+}
+
+// 清脆星光 — 中星星
+function sfxStarSoft() {
+  if (!soundOn) return;
+  playTone(1320, 'triangle', 0.8, 0.06);
+  setTimeout(() => playTone(1660, 'triangle', 0.6, 0.05), 80);
+}
+
+// 高音碎星 — 小星星
+function sfxStarHigh() {
+  if (!soundOn) return;
+  playTone(2093, 'sine', 0.4, 0.04);
+  setTimeout(() => playTone(2637, 'sine', 0.3, 0.03), 60);
+}
+
+// 温暖和弦 — 星球
+function sfxPlanetHug() {
+  if (!soundOn) return;
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((f, i) => setTimeout(() => playTone(f, 'sine', 2.0, 0.06, true), i * 200));
+}
+
+// 柔和上扬 — 入口
+function sfxGentleRise() {
+  if (!soundOn) return;
+  [523, 587, 659, 784, 880].forEach((f, i) =>
+    setTimeout(() => playTone(f, 'triangle', 0.4, 0.05), i * 80));
+}
+
+// ── 鼓励语 ──
+const CHEERS = [
+  "✨ 你看，星星亮了——你的译途也在发光",
+  "⭐ 相信吗？你也是夜空中很亮的那颗星",
+  "💫 点击星星，点亮译途",
+  "🌟 每颗星星，都是一种可能",
+  "🌙 今晚的星星，在为你亮着",
+  "🪐 你的译途，从这里开始发光",
+  "💛 嘿，你比自己想象的要厉害得多",
+];
+
+function showToast(text) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = text;
+  document.body.appendChild(el);
+  el.addEventListener("animationend", () => el.remove());
+}
+
+// ── 音效开关 ──
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.addEventListener("click", () => {
+  soundOn = !soundOn;
+  soundToggle.textContent = soundOn ? "🔊" : "🔇";
+  if (soundOn) {
+    getAudioCtx(); // unlock audio context
+    sfxGentleRise();
+  }
+});
+
+// 首次点击页面任意位置询问音效
+let askedSound = false;
+document.addEventListener("click", (e) => {
+  if (!askedSound && !soundOn) {
+    // just unlock audio context silently
+    try { getAudioCtx(); } catch(_) {}
+  }
+}, { once: true });
+
+// ── 生成星星 ──
+function createStar(x, y, size, color, type) {
+  const el = document.createElement("div");
+  el.className = "star star-" + type;
+  el.style.cssText = `left:${x}%;top:${y}%;color:${color};animation-delay:${Math.random()*3}s;`;
+  el.innerHTML = `<svg class="star-svg" viewBox="0 0 40 40"><polygon points="20,2 25,15 38,15 27,23 30,37 20,28 10,37 13,23 2,15 15,15" fill="${color}" opacity="0.9"/></svg>`;
+  el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // 音效
+    if (type === "lg") sfxStarDeep();
+    else if (type === "md") sfxStarSoft();
+    else sfxStarHigh();
+    // 视觉反馈
+    el.style.transform = "scale(1.8)";
+    setTimeout(() => { el.style.transform = ""; }, 300);
+    // 鼓励语
+    showToast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  });
+  return el;
+}
+
+// 散布星星
+function spawnStars() {
+  const landing = document.getElementById("landing-page");
+  // 大星星 4 颗
+  const bigPositions = [[10,18], [80,12], [55,6], [25,75]];
+  bigPositions.forEach(([x, y]) => {
+    const colors = ["#FFEAA7", "#FFB5C2", "#DCD3FF", "#FFFFFF"];
+    landing.appendChild(createStar(x, y, 72, colors[Math.floor(Math.random()*4)], "lg"));
+  });
+  // 中星星 7 颗
+  for (let i = 0; i < 7; i++) {
+    const x = 5 + Math.random() * 90;
+    const y = 5 + Math.random() * 85;
+    const colors = ["#FFEAA7", "#FFB5C2", "#DCD3FF", "#FFFFFF", "#A8D8EA"];
+    landing.appendChild(createStar(x, y, 44, colors[Math.floor(Math.random()*5)], "md"));
+  }
+  // 小星星 14 颗
+  for (let i = 0; i < 14; i++) {
+    const x = 3 + Math.random() * 94;
+    const y = 3 + Math.random() * 92;
+    const colors = ["#FFEAA7", "#FFFFFF", "#FFB5C2", "#DCD3FF"];
+    landing.appendChild(createStar(x, y, 24, colors[Math.floor(Math.random()*4)], "sm"));
+  }
+}
+spawnStars();
+
+// ── 星球点击 ──
+document.getElementById("planetCore").addEventListener("click", (e) => {
+  e.stopPropagation();
+  sfxPlanetHug();
+  showToast("🪐 点击星星，点亮译途。");
+  const core = document.getElementById("planetCore");
+  core.style.transform = "scale(1.15)";
+  setTimeout(() => { core.style.transform = ""; }, 400);
+});
+
+// ── 入口按钮 ──
+const landingPage = document.getElementById("landing-page");
+const appArea = document.getElementById("app-area");
+const gad7Panel = document.getElementById("gad7Panel");
+const tagPanel = document.getElementById("tagPanel");
+const chatPanel = document.getElementById("chatPanel");
+const chatLog = document.getElementById("chatLog");
+const chatInput = document.getElementById("chatInput");
+const chatSendBtn = document.getElementById("chatSendBtn");
+
+function enterApp() {
+  landingPage.style.display = "none";
+  appArea.classList.add("active");
+}
+
+function backToLanding() {
+  appArea.classList.remove("active");
+  landingPage.style.display = "";
+  gad7Panel.style.display = "none";
+  tagPanel.style.display = "none";
+  chatPanel.style.display = "none";
+  history.length = 0;
+  selectedTags = [];
+  gad7Answers = new Array(7).fill(null);
+  chatLog.innerHTML = "";
+}
+
+document.getElementById("backBtn").addEventListener("click", backToLanding);
+
+document.getElementById("btnEmotion").addEventListener("click", () => {
+  sfxGentleRise();
+  enterApp();
+  showGAD7();
+});
+
+document.getElementById("btnCareer").addEventListener("click", () => {
+  sfxGentleRise();
+  enterApp();
+  showTags();
+});
+
+// ── GAD-7 ──
 const GAD7_QUESTIONS = [
   "感到紧张、焦虑或烦躁",
   "无法停止或控制担忧",
@@ -732,290 +851,165 @@ const GAD7_QUESTIONS = [
 ];
 const GAD7_OPTIONS = ["完全没有", "有几天", "超过一半的天数", "几乎每天"];
 
-// ── 标签数据 ──
-const TAG_GROUPS = [
-  {
-    name: "📺 内容与故事",
-    tags: ["字幕组翻译", "写同人文", "追星应援", "写影评剧评", "小红书发笔记"]
-  },
-  {
-    name: "🌍 语言与沟通",
-    tags: ["帮同学改简历", "做展会翻译志愿者", "教留学生中文", "英语专八备考"]
-  },
-  {
-    name: "📊 分析与细节",
-    tags: ["读书做笔记", "校对排版", "整理资料做表格"]
-  },
-  {
-    name: "🤝 组织与协作",
-    tags: ["组织社团活动", "做小组作业组长", "帮家里看店"]
-  },
-  {
-    name: "💻 数字与工具",
-    tags: ["做公众号排版", "剪视频", "做PPT做海报"]
+function showGAD7() {
+  gad7Panel.style.display = "flex";
+  tagPanel.style.display = "none";
+  chatPanel.style.display = "none";
+  let html = `<h3>🌙 先了解一下你现在的状态</h3>
+    <p class="intro">过去两周里，有多少时候你受到以下问题的困扰？<br><small>只是一个温柔的自我了解，不是诊断。随时可以跳过。</small></p>`;
+  GAD7_QUESTIONS.forEach((q, i) => {
+    html += `<div class="gad7-q"><div class="q-text">${i+1}. ${q}</div><div class="options">`;
+    GAD7_OPTIONS.forEach((opt, j) => {
+      html += `<div class="opt${gad7Answers[i]===j?' selected':''}" onclick="pickGAD7(${i},${j})">${opt}</div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `<button class="btn-primary" id="gad7SubmitBtn" ${gad7Answers.some(a=>a===null)?'disabled':''} onclick="submitGAD7()">看看结果</button>
+    <button class="btn-text" onclick="showTags()">不了，直接帮我看看方向 →</button>`;
+  gad7Panel.innerHTML = html;
+}
+window.pickGAD7 = function(idx, val) {
+  gad7Answers[idx] = val;
+  const opts = gad7Panel.querySelectorAll(`.gad7-q:nth-child(${idx+2}) .opt`);
+  opts.forEach((o,j) => o.classList.toggle("selected", j===val));
+  const btn = document.getElementById("gad7SubmitBtn");
+  if (btn) btn.disabled = gad7Answers.some(a=>a===null);
+};
+
+window.submitGAD7 = function() {
+  const total = gad7Answers.reduce((s,v) => s+v, 0);
+  let msg;
+  if (total <= 4) msg = "你的焦虑水平在正常范围内——这是个好消息。要不要一起看看你的能力能带你去哪些方向？";
+  else if (total <= 9) msg = "最近焦虑感比平时强一些，大四面临选择，谁都会紧张。我们可以慢慢来：先看看你的能力标签？";
+  else if (total <= 14) msg = "我能感觉到你最近压力很大。谢谢你愿意在这里停下来。今天也许不适合做太复杂的规划——我们可以只聊聊你的感受。";
+  else msg = "你最近一定很累吧。今天先不急着看职业方向——你的状态比任何规划都重要。建议先好好休息，我随时在这里。";
+
+  gad7Panel.style.display = "none";
+  chatPanel.style.display = "flex";
+  addMsg("bot", `我看到了，你最近的焦虑水平属于${total<=4?'轻度':total<=9?'中度':total<=14?'中重度':'重度'}。\n\n${msg}\n\n（这只是让你了解自己状态的小工具，不是诊断，不是标签。）`);
+  history.push({role:"user", content:`GAD-7 总分 ${total}/21`});
+  history.push({role:"assistant", content: msg});
+
+  if (total < 15) {
+    setTimeout(() => addMsg("bot", "要不要现在看看你的能力标签？把那些'不起眼的小事'翻译成职场能力——相信我，你会惊讶的 ✨"), 800);
+  } else {
+    addMsg("sys", "💤 今天先好好休息，我随时在这里。");
   }
+};
+
+// ── 标签 ──
+const TAG_GROUPS = [
+  {name:"📺 内容与故事", tags:["字幕组翻译","写同人文","追星应援","写影评剧评","小红书发笔记"]},
+  {name:"🌍 语言与沟通", tags:["帮同学改简历","做展会翻译志愿者","教留学生中文","英语专八备考"]},
+  {name:"📊 分析与细节", tags:["读书做笔记","校对排版","整理资料做表格"]},
+  {name:"🤝 组织与协作", tags:["组织社团活动","做小组作业组长","帮家里看店"]},
+  {name:"💻 数字与工具", tags:["做公众号排版","剪视频","做PPT做海报"]},
 ];
 
-// ── 渲染函数 ──
-function addMsg(role, text, extraClass) {
+function showTags() {
+  tagPanel.style.display = "flex";
+  gad7Panel.style.display = "none";
+  chatPanel.style.display = "none";
+  selectedTags = [];
+  let html = `<h3>✨ 来，看看你做过哪些事</h3>
+    <p class="intro">选几个你做过的事——哪怕你觉得"不算什么"。<br>我会帮你翻译成职场能力。</p>`;
+  TAG_GROUPS.forEach(g => {
+    html += `<div class="tag-group"><div class="group-name">${g.name}</div><div class="tags">`;
+    g.tags.forEach(t => html += `<div class="tag-chip" onclick="toggleTag(this,'${t}')">${t}</div>`);
+    html += `</div></div>`;
+  });
+  html += `<button class="btn-primary" id="tagSubmitBtn" disabled onclick="submitTags()">让 AI 师姐帮我翻译能力 →</button>`;
+  tagPanel.innerHTML = html;
+}
+window.toggleTag = function(el, tag) {
+  el.classList.toggle("selected");
+  if (el.classList.contains("selected")) selectedTags.push(tag);
+  else selectedTags = selectedTags.filter(t => t!==tag);
+  const btn = document.getElementById("tagSubmitBtn");
+  if (btn) btn.disabled = selectedTags.length === 0;
+};
+window.submitTags = function() {
+  if (!selectedTags.length) return;
+  tagPanel.style.display = "none";
+  chatPanel.style.display = "flex";
+  const tagList = selectedTags.map(t=>`"${t}"`).join("、");
+  addMsg("me", `我选了这些标签：${tagList}`);
+  const msg = `我想看看我的这些经历能匹配什么职业方向：${tagList}`;
+  history.push({role:"user", content: msg});
+  callBackend(msg);
+};
+
+// ── 聊天 ──
+function addMsg(role, text) {
+  const cls = role === "user" ? "msg-me" : role === "bot" ? "msg-bot" : role === "sys" ? "msg-sys" : "msg-crisis";
   const div = document.createElement("div");
-  div.className = "msg " + role + (extraClass ? " " + extraClass : "");
+  div.className = "msg " + cls;
   div.textContent = text;
-  chatArea.appendChild(div);
-  chatArea.scrollTop = chatArea.scrollHeight;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
   return div;
-}
-
-function addSysMsg(text) {
-  const div = document.createElement("div");
-  div.className = "sys";
-  div.textContent = text;
-  chatArea.appendChild(div);
-  chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-function addCrisisAlert(text) {
-  const div = document.createElement("div");
-  div.className = "crisis-alert";
-  div.textContent = text;
-  chatArea.appendChild(div);
-  chatArea.scrollTop = chatArea.scrollHeight;
 }
 
 function showLoading() {
   const div = document.createElement("div");
-  div.className = "msg bot";
-  div.id = "loading-msg";
+  div.className = "msg msg-bot";
+  div.id = "loadingMsg";
   div.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
-  chatArea.appendChild(div);
-  chatArea.scrollTop = chatArea.scrollHeight;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
 }
+function hideLoading() { const el = document.getElementById("loadingMsg"); if (el) el.remove(); }
 
-function hideLoading() {
-  const el = document.getElementById("loading-msg");
-  if (el) el.remove();
-}
-
-// ── 入口选择 ──
-function choosePath(path) {
-  selectedPath = path;
-  entryPanel.style.display = "none";
-
-  if (path === "emotion") {
-    showGAD7();
-  } else {
-    showTagPanel();
-  }
-}
-
-// ── GAD-7 面板 ──
-function showGAD7() {
-  gad7Panel.style.display = "flex";
-  let html = `
-    <h3>💛 先了解一下你现在的状态</h3>
-    <p class="gad7-intro">过去两周里，有多少时候你受到以下问题的困扰？<br><small>这只是一个温柔的自我了解，不是诊断。随时可以跳过。</small></p>
-  `;
-  GAD7_QUESTIONS.forEach((q, i) => {
-    html += `<div class="gad7-q">
-      <div class="q-text">${i + 1}. ${q}</div>
-      <div class="options">
-        ${GAD7_OPTIONS.map((opt, j) => `
-          <div class="opt${gad7Answers[i] === j ? ' selected' : ''}" onclick="selectGAD7(${i}, ${j})">${opt}</div>
-        `).join("")}
-      </div>
-    </div>`;
-  });
-  html += `
-    <button id="gad7-submit" ${gad7Answers.some(a => a === null) ? 'disabled' : ''} onclick="submitGAD7()">看看结果</button>
-    <button id="gad7-skip" onclick="skipGAD7()">不了，直接帮我看方向 →</button>
-  `;
-  gad7Panel.innerHTML = html;
-  gad7Panel.scrollTop = 0;
-}
-
-function selectGAD7(idx, val) {
-  gad7Answers[idx] = val;
-  // 更新 UI
-  const opts = gad7Panel.querySelectorAll(`.gad7-q:nth-child(${idx + 2}) .opt`);
-  opts.forEach((o, j) => o.classList.toggle("selected", j === val));
-  // 更新提交按钮
-  const submitBtn = document.getElementById("gad7-submit");
-  if (submitBtn) {
-    submitBtn.disabled = gad7Answers.some(a => a === null);
-  }
-}
-
-function submitGAD7() {
-  const scores = gad7Answers.map(a => a); // 0-3
-  const total = scores.reduce((s, v) => s + v, 0);
-
-  let level, message;
-  if (total <= 4) {
-    level = "轻度"; message = "你的焦虑水平在正常范围内。最近的压力没有超出你的承受能力——这是个好消息。要不要我们一起看看，你的能力能带你去哪些方向？";
-  } else if (total <= 9) {
-    level = "中度"; message = "你最近的焦虑感比平时强一些。这是完全正常的——大四面临选择，谁都会紧张。我们可以慢慢来：先看看你的能力标签，或者如果你今天累了，先休息也没关系。";
-  } else if (total <= 14) {
-    level = "中重度"; message = "我能感觉到你最近压力很大。谢谢你愿意在这里停下来面对它。今天也许不适合做太复杂的职业规划——我们可以只聊聊你的感受，或者如果你愿意，先看看你的能力标签，不着急做任何决定。";
-  } else {
-    level = "重度"; message = "谢谢你这么信任我，愿意在这里停下来。你最近一定很累吧。今天我们先不急着看职业方向——你的状态比任何规划都重要。建议你先好好休息，如果愿意的话，可以找学校心理中心的老师聊聊。我随时在这里，你随时可以回来。";
-  }
-
-  gad7Panel.style.display = "none";
-  chatArea.style.display = "flex";
-  chatArea.classList.add("active");
-  inputArea.style.display = "flex";
-  inputArea.classList.add("active");
-
-  addMsg("bot", `我看到了，你最近的焦虑水平属于「${level}」。\n\n${message}\n\n（这只是让你了解自己状态的小工具，不是诊断，不是标签。）`);
-
-  if (total >= 15) {
-    // 重度: 不推进职业内容
-    addSysMsg("💤 今天先好好休息，我随时在这里。你想聊聊别的也可以。");
-  } else {
-    // 轻中度: 询问是否继续
-    setTimeout(() => {
-      addMsg("bot", "要不要现在看看你的能力标签？把那些'不起眼的小事'翻译成职场能力——相信我，你会惊讶的 ✨\n\n准备好了就说一声～");
-    }, 800);
-  }
-
-  // 也存到对话历史
-  history.push({ role: "user", content: `我完成了 GAD-7 自检，总分 ${total}/21（${level}）` });
-  history.push({ role: "assistant", content: message });
-}
-
-function skipGAD7() {
-  gad7Panel.style.display = "none";
-  showTagPanel();
-}
-
-// ── 标签面板 ──
-function showTagPanel() {
-  tagPanel.style.display = "flex";
-  selectedTags = [];
-  let html = `<h3>✨ 来，看看你做过哪些事</h3>
-    <p class="tag-intro">选几个你做过的事——哪怕你觉得"不算什么"。<br>我会帮你翻译成职场能力。</p>`;
-  TAG_GROUPS.forEach((group, gi) => {
-    html += `<div class="tag-group">
-      <div class="group-name">${group.name}</div>
-      <div class="tags">`;
-    group.tags.forEach(tag => {
-      html += `<div class="tag-chip" data-tag="${tag}" onclick="toggleTag(this, '${tag}')">${tag}</div>`;
-    });
-    html += `</div></div>`;
-  });
-  html += `<button id="tag-submit" disabled onclick="submitTags()">让 AI 师姐帮我翻译能力 →</button>`;
-  tagPanel.innerHTML = html;
-  tagPanel.scrollTop = 0;
-}
-
-function toggleTag(el, tag) {
-  el.classList.toggle("selected");
-  if (el.classList.contains("selected")) {
-    selectedTags.push(tag);
-  } else {
-    selectedTags = selectedTags.filter(t => t !== tag);
-  }
-  const submitBtn = document.getElementById("tag-submit");
-  if (submitBtn) submitBtn.disabled = selectedTags.length === 0;
-}
-
-function submitTags() {
-  if (selectedTags.length === 0) return;
-  tagPanel.style.display = "none";
-  chatArea.style.display = "flex";
-  chatArea.classList.add("active");
-  inputArea.style.display = "flex";
-  inputArea.classList.add("active");
-
-  const tagList = selectedTags.map(t => `"${t}"`).join("、");
-  const msg = `我想看看我的这些经历能匹配什么职业方向：${tagList}`;
-  addMsg("user", `我选了这些标签：${tagList}`);
-  history.push({ role: "user", content: msg });
-  callBackend(msg);
-}
-
-// ── 发送消息 ──
-async function sendMsg() {
-  const text = msgInput.value.trim();
-  if (!text || sendBtn.disabled) return;
-
-  addMsg("user", text);
-  history.push({ role: "user", content: text });
-  msgInput.value = "";
-  msgInput.style.height = "auto";
-  await callBackend(text);
-}
+chatSendBtn.addEventListener("click", () => {
+  const text = chatInput.value.trim();
+  if (!text || chatSendBtn.disabled) return;
+  addMsg("me", text);
+  history.push({role:"user", content: text});
+  chatInput.value = "";
+  callBackend(text);
+});
+chatInput.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatSendBtn.click(); }
+});
 
 async function callBackend(userText) {
-  sendBtn.disabled = true;
-  crisisBtn.disabled = true;
+  chatSendBtn.disabled = true;
+  document.getElementById("crisisBtn").disabled = true;
   showLoading();
-
   try {
     const r = await fetch(BACKEND + "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history })
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({messages: history})
     });
-
     hideLoading();
-
-    if (!r.ok) throw new Error("bad status " + r.status);
+    if (!r.ok) throw new Error("bad status");
     const data = await r.json();
-
     if (data.meta && data.meta.crisis) {
-      addCrisisAlert(data.reply);
-      addSysMsg("⚠ 已切换到危机支持模式。请务必联系上面的真人资源。");
+      addMsg("crisis", data.reply);
+      addMsg("sys", "⚠ 已切换到危机支持模式。请务必联系真人资源。");
     } else {
       addMsg("bot", data.reply);
     }
-    history.push({ role: "assistant", content: data.reply });
-
-  } catch (e) {
+    history.push({role:"assistant", content: data.reply});
+  } catch(e) {
     hideLoading();
-    // 优雅降级: 后端连不上也不白屏
-    addSysMsg("（连接不上小星，可能是网络问题。深呼吸一下，过会儿再试。\n如有紧急情况请拨打 12356 或 400-161-9995）");
-    console.error("API error:", e);
+    addMsg("sys", "（连接不上小星，可能是网络问题。深呼吸一下，过会儿再试。）");
   } finally {
-    sendBtn.disabled = false;
-    crisisBtn.disabled = false;
-    msgInput.focus();
+    chatSendBtn.disabled = false;
+    document.getElementById("crisisBtn").disabled = false;
+    chatInput.focus();
   }
 }
 
 // ── 危机按钮 ──
-function triggerCrisis() {
-  // 确保聊天区可见
-  entryPanel.style.display = "none";
+document.getElementById("crisisBtn").addEventListener("click", () => {
   gad7Panel.style.display = "none";
   tagPanel.style.display = "none";
-  chatArea.style.display = "flex";
-  chatArea.classList.add("active");
-  inputArea.style.display = "flex";
-  inputArea.classList.add("active");
-
-  const msg = "我现在很难受，撑不下去了";
-  addMsg("user", "🆘 我需要帮助");
-  history.push({ role: "user", content: msg });
-  callBackend(msg);
-}
-
-// ── 回车发送 ──
-msgInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendMsg();
-  }
+  chatPanel.style.display = "flex";
+  addMsg("me", "我需要帮助");
+  history.push({role:"user", content:"我现在很难受，撑不下去了"});
+  callBackend("我现在很难受，撑不下去了");
 });
-
-// ── 自适应 textarea 高度 ──
-msgInput.addEventListener("input", () => {
-  msgInput.style.height = "auto";
-  msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + "px";
-});
-
-// ── 初始化: 显示入口 ──
-entryPanel.style.display = "flex";
 </script>
 </body>
 </html>
