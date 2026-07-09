@@ -276,9 +276,23 @@ def run_harness(messages: list) -> str:
     return FALLBACK
 
 # ---- FastAPI 应用 ----
+from fastapi.responses import FileResponse, HTMLResponse
+
 app = FastAPI(title="译途星球 · 后端")
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
                    allow_methods=["*"], allow_headers=["*"])
+
+FRONTEND_HTML = (HERE.parent / "frontend" / "index.html").read_text(encoding="utf-8")
+# 在后端注入正确的后端地址，让直连时不需要猜测
+FRONTEND_HTML = FRONTEND_HTML.replace(
+    "const BACKEND = (() => {",
+    'const BACKEND = (() => { return ""; // serving from same origin, no need for cross-origin\n  /* origin-override */'
+)
+
+@app.get("/", response_class=HTMLResponse)
+def serve_frontend():
+    """直接提供前端页面，前后端同源，无需 CORS"""
+    return FRONTEND_HTML
 
 class ChatIn(BaseModel):
     messages: list  # [{"role":"user"/"assistant","content":"..."}]

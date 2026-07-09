@@ -316,8 +316,11 @@
 // 轻量 + 可靠 + 直连后端
 // ══════════════════════════════
 
-const BACKEND = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-  ? 'http://localhost:8000' : 'https://your-app.up.railway.app';
+const BACKEND = (() => {
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '' || h.startsWith('192.168.')) return 'http://localhost:8000';
+  return 'https://your-app.up.railway.app'; // ← 上线后改成你的 Railway 域名
+})();
 
 // ========== DOM ==========
 const home = document.getElementById('home');
