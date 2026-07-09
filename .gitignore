@@ -1,0 +1,6 @@
+# 译途星球
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
