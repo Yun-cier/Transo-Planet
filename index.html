@@ -316,8 +316,11 @@
 // 轻量 + 可靠 + 直连后端
 // ══════════════════════════════
 
-const BACKEND = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-  ? 'http://localhost:8000' : 'https://your-app.up.railway.app';
+const BACKEND = (() => {
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '') return 'http://localhost:8000';
+  return 'https://transo-planet.up.railway.app'; // ← Railway 部署后会自动获取这个域名
+})();
 
 // ========== DOM ==========
 const home = document.getElementById('home');
